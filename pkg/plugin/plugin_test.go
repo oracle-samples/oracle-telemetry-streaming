@@ -1033,7 +1033,7 @@ func TestGetDataFrameFromRows_PromQL(t *testing.T) {
 		_ = db.Close()
 	})
 
-	jsonPayload := `{"status":"success","data":{"resultType":"matrix","result":[{"metric":{"__name__":"up","instance":"localhost:9100","job":"node"},"values":[[1700000000,"1"],[1700000060,"2"]]}]}}`
+	jsonPayload := `{"status":"success","data":{"resultType":"matrix","result":[{"metric":{"__name__":"up","instance":"localhost:9100","job":"node"},"values":[[1700000000,"1"],[1700000060,2]]}]}}`
 	rows := sqlmock.NewRowsWithColumnDefinition(
 		sqlmock.NewColumn("PROM_RESULT").OfType("CLOB", ""),
 	).AddRow(jsonPayload)

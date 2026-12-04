@@ -1318,13 +1318,19 @@ func getDataFrameFromRows(rows *sql.Rows, promqlflg bool,
 
 			var floatTime float64 = colName[0].(float64)
 			var intTime int64 = int64(floatTime)
-			var curVal string = colName[1].(string)
-
 			rowVal[0] = time.Unix(intTime, 0)
-			curValFinal, err := strconv.ParseFloat(curVal, 64)
-			if err != nil {
-				customLogger("error", "Failed to parse value", err)
-				return frames, execTime, err
+			var curValFinal float64
+			switch value := colName[1].(type) {
+			case float64:
+				curValFinal = value
+			case string:
+				curValFinal, err = strconv.ParseFloat(value, 64)
+				if err != nil {
+					customLogger("error", "Failed to parse value", err)
+					return frames, execTime, err
+				}
+			default:
+				return frames, execTime, fmt.Errorf("unsupported sample value type %T", value)
 			}
 			rowVal[1] = curValFinal
 			customLogger("info", "rowvalue0", rowVal[0])
